@@ -37,6 +37,7 @@ in Cyth, the dynamic type will be preferred over a static type, unless there is 
     b := 5  # equivalent to var b=5
 
 var types can be annotated to contain only one type. like:
+    
     var<int> b   
 
 variable b can only contain integers. This annotation is to allow for speed-ups when the type is guaranteed. This simple kind of annotation, however, will probably be rarely used as static variables may work just as well in this case. The notation for annotations will be the same for C++ templates, as Cyth will need to seamlessly support C++ templates. Note that in the case above, the variable 'b' is initiated as 'none', NOT 0.
