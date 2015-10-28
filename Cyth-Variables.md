@@ -1,6 +1,5 @@
 
-Cyth will be a statically typed language with a dynamic type.
-EG: variable declarations look similar to C:
+Cyth will be a statically typed language with a dynamic type. variable declarations look similar to C:
 
     int v=5
     float a
@@ -11,7 +10,7 @@ Cyth built-in numeric types will be int, long, float, and double.  It is present
 
 All variables will have a default initial value. For numerics this is 0. EG:
 
-long c  #c is guaranteed to be zero
+    long c  #c is guaranteed to be zero
 
 Cyth will support standard update operators, all of which are statements, not expressions:
     v+=1
