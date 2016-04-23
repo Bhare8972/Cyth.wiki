@@ -42,8 +42,7 @@ var types can be annotated to contain only one type. like:
 
 variable b can only contain integers. This annotation is to allow for speed-ups when the type is guaranteed. This simple kind of annotation, however, will probably be rarely used as static variables may work just as well in this case. The notation for annotations will be the same for C++ templates, as Cyth will need to seamlessly support C++ templates. Note that in the case above, the variable 'b' is initiated as 'none', NOT 0.
 
-var types will be implemented as shared pointers. Cyth will not natively support pointers, and will probably not have references, the var type will support both of these roles.  
-
+var types will be implemented as shared pointers. Cyth will not natively support separate pointer or referance types. The var type will support both of these roles. There will be a operator, unknown symbol, that will return references to statically typed variables.
 
 Cyth will also have a bool type,  with the two literals: true, and false.  (note the fully lowercase). Cyth will fully support comparison operators: ==, <, >, <=, >=, and is. (is is an operator that compares pointers. returns true if the left hand side and right hand side are the same variable). Like in Python and Julia, these operators can be chained together in a mathematically correct manor.
 
