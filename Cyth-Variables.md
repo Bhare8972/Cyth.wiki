@@ -52,15 +52,15 @@ Variables can be cast implicitly, depending on the variable. Most variable casti
 
 Still trying to decide on how to handle (if at all) explicit variable casting.  One idea (that I like, if it works), is to create the 'var cast'.  For example, if I want to cast an int to a float, I can do:
 
-int a=10  #the int I want to cast
-var tmp=a  #place it in a var
-float b=tmp  #when removing the variable from var, a cast is made if possible. Error otherwise.
+    int a=10  #the int I want to cast
+    var tmp=a  #place it in a var
+    float b=tmp  #when removing the variable from var, a cast is made if possible. Error otherwise.
 
-Cyth will have a builtin string type. The string literals will look like Python string literals.
+Cyth will have a builtin string type. The string literals will look like Python string literals. Strings will be implemented as linked lists of dynamic arrays of a charector type, where the charector type fully supports UTF 8.  The reason for the linked list of dynamic arrays (VS just a dynamic array), is so it is easy to add strings together).
 
 Cyth will also have builtin arrays, lists, and dictionaries, all of which have literals. lists (implemented as linked lists) and dictionaries (as binary trees) will have the same literals as in Python.
 
-arrays are implemented as dynamic arrays (like C++ vectors), and have literals like python tuples.
+arrays are implemented as dynamic arrays (like C++ vectors), and have literals like python tuples. There will be two kinds of arrays, normal arrays will be always be one dimensional and be optimized for any data type (e.g.: var), and the math library will have dedicated N-dimensional numeric arrays.
 
 since vectorizing over containers is awesome, Cyth implements vectored operators. Any operator on a container, that is followed by a *, is a vectored operator and ought to act (dependent on operator overload container implementation) over each object in the container. EG:
 
@@ -69,10 +69,11 @@ since vectorizing over containers is awesome, Cyth implements vectored operators
     l *=* 2 # a vectored operator, l=[2,4,6,2,4,6]
     l <* 3 #returns [true, false, false, true, false, false]
     l < 3  # throws exception. What does it mean for a linked list to be less than an integer?
-    l =* "hi" # l=["hi", "hi", "hi", "hi", "hi", "hi"]
+    l="hi"
+    l =* 6 # l=["hi", "hi", "hi", "hi", "hi", "hi"]
     l = 12.5  # l=12.5
 
-Vectored operators is the reason why power operator is ^ and not **, as it is in Python
+Vectored operators is the reason why power operator is ^ and not **, as it is in Python.
 
 containers can be annotated:
     list<int> A=[0,1,2]
