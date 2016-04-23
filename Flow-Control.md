@@ -67,7 +67,9 @@ in both cases the variable 'b' is now a var containing an iterator that can be i
 
     c:=list(b)
 or
-    'array c(b)'
+
+    array c(b)
+
 note that only one of these statements can be done, since the iterator can only be used once.
 
         
