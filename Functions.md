@@ -23,8 +23,8 @@ Note that you do not need to declare the return type of the function, Cyth will 
 
 If you wish, the type of the 'return' statement can be annotated. "convert", below, returns an int and will throw an error (at runtime) if its argument cannot be cast to int:
 
-    def convert( a )
-        return<int> a
+    def<int> convert( a )
+        return a
 
 Functions can be overloaded by number of parameters and parameter type, the code below is legal:
 
@@ -49,7 +49,7 @@ Calling a function looks like any other language:
 
 Note that here, 'out' will be a var, since, above, we defined 'add' to return the dynamic type. Cyth will do the appropriate casting. In this case 'a' will be cast to an int (error thrown if 'var a' does not contain an int or a type can can be implicitly cast to an int), and b will be cast to a var. 
 
-Arguments will be passed by reference where ever possible e.g.:
+Dynamic typed variables will be cast by reference, static types by value.
 
     def increment( a )
         a++
@@ -66,7 +66,7 @@ but:
     increment(a)
     print(a)
 
-will print 1, since a is cast to a float, the parameter b is no longer referring to the argument a. Explicit rules will need to be defined when and where arguments are passed as references or not.
+will print 1.
 
 Also like python, we can have default variables:
 
@@ -107,21 +107,6 @@ First is the 'auto' parameter:
 
 Using 'auto' in a function parameter declaration is useful for functions that work on generic types, but var might be too heavy. What will happen in the background is that Cyth will declare a new variable type (that is  'purely virtual' in C++ terms) called a concept in Cyth. (in this case, the concept is implicit), and in 'increment', the parameter X will be a var that is annotated with the concept. This is useful, because the lookup time of an object member for an annotated var will be almost as fast as the original variable. In the case of increment, the concept will have a single method, which overloads the operator '+=(int)'.  Concepts will be discussed in more detail at a later point (after we introduce OOP).
 
-Cyth will also allow implicit enums: 
-
-   def speed( enum{slow, medium, fast} X)
-      if X==slow
-          return 0
-      elif X==medium
-          return 1
-      elif X==fast
-         return 2
-      else
-         throw
-   print( speed(slow) )
-
-Where in the function 'speed', the argument X is an enum that can take on values of slow, medium or fast. This implicit enum will only be able to support equality. Note that these are not strings. 
-
 So far, all our function calls have been simple, and so the functions have not been treated like data. All the function calls so far would be just like in C, with no time consuming lookups.
 
 However, functions can be stored in variable. e.g:
@@ -136,13 +121,15 @@ This is where things get interesting. 'subtract' is a function that took two int
 
     auto out=func2(1,2)
 
-out will actually be a var, not an int.  And the parameters, 1 and 2, will be cast to a var (then back to an int later). Essentially, when we store 'subtract' in a var, all type info is lost. 
+out will actually be a var, not an int.  And the parameters, 1 and 2, will be cast to a var (then back to an int later). Essentially, when we store 'subtract' in a var, all type info is lost.
+
+Similarly, when functions are overloaded, cyth will automatically make a single wrapping function so that the overload to use will be determined at run time. 
 
 We can also have lambda expressions, which capture variables. Captured static variables will always be copied.:
 
      auto new_func= lambda(int a, int b): a*b-b
 
-Note that in this case, new_func takes two ints and returns an int. If the lambda was stored in a var, then this type info would have been lost.
+Note that in this case, new_func takes two ints and returns an int. If the lambda was stored in a var, then this type info would have been lost. There will need to be a construct, and some rules, to determine which variables are captured by value or by reference. I suspect all variables should be captured by value, and there should be a way to change that behavior.
 
 We can also have a curry operator '@':
 
@@ -152,3 +139,5 @@ We can also have a curry operator '@':
      print( func3(1) )
 
 this prints -3.
+
+Note: at the moment I am not happy with using a sigil here. I am against sigils. But I am hard-pressed to come up with an idea that is still concise. Note: I just learned that this is partial application, not currying, but they are very similar.
