@@ -45,28 +45,28 @@ variable b can only contain integers. This annotation is to allow for speed-ups 
 var types will be implemented as shared pointers. Cyth will not natively support separate pointer or referance types. The var type will support both of these roles. In order to seamlessly integrate dynamic types, references, and whatnot, there will be three different assignment operators.
 
 First is copy assignment, which acts like c/c++ assignment:
-int a
-var b
-var c
+    int a
+    var b
+    var c
 
-a = 5
-b = 6
-c = b ## c will point to its own memory location. The data is copied.
+    a = 5
+    b = 6
+    c = b ## c will point to its own memory location. The data is copied.
 
 Note that this is generally a shallow copy. Like in python, there will need to be a deep_copy operator.
 
 The next is reference assignment, where the LHS will contain a reference to the RHS. If the reference is accessed after the memory is destructed, an error will be thrown.
 
-a <- 6 ## this will error, a is a static type and thus cannot hold a referance
-b <- 4*8 ## this will be legal. The result of the RHS expression will be stored in some way
-c <- b
-c++ ## b is now 4*8 + 1
-c = 2 ## b is still 4*8+1, copy assignment only copies into the immediate LHS
+    a <- 6 ## this will error, a is a static type and thus cannot hold a referance
+    b <- 4*8 ## this will be legal. The result of the RHS expression will be stored in some way
+    c <- b
+    c++ ## b is now 4*8 + 1
+    c = 2 ## b is still 4*8+1, copy assignment only copies into the immediate LHS
 
 Finally, in order to support assignment through references we have reference copy assignment. 
  
-c <- b  ## c points to b. If c is accsesed when the data in b goes out of scope there will be an exception
-c <-= 6 ## b is now 6 as well
+    c <- b  ## c points to b. If c is accsesed when the data in b goes out of scope there will be an exception
+    c <-= 6 ## b is now 6 as well
 
 Cyth will also have a bool type,  with the two literals: true, and false.  (note the fully lowercase). Cyth will fully support comparison operators: ==, <, >, <=, >=, and is. (is is an operator that compares pointers. returns true if the left hand side and right hand side are the same variable). Like in Python and Julia, these operators can be chained together in a mathematically correct manor.
 
