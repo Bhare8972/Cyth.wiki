@@ -44,12 +44,12 @@ Also, "for" and "iter" loops can be chained together (however many times as desi
        print(a,b)
 
 will print:
-1 0
-2 0
-2 1
-3 0
-3 1
-3 2
+    1 0
+    2 0
+    2 1
+    3 0
+    3 1
+    3 2
 
 Note that the "if" is actually superflouous, as the range function will produce an iterable that does not include the last element (just like python).
 
@@ -72,4 +72,6 @@ or
 
 note that only one of these statements can be done, since the iterator can only be used once.
 
-        
+The iterators can, of course, return multiple elements. Which can be used in dictionary construction.
+
+    dict D = dict( [i,i+5 iter i over range(5)] )        
