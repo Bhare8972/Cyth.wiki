@@ -45,10 +45,10 @@ variable b can only contain integers. This annotation is to allow for speed-ups 
 var types will be implemented as shared pointers. Cyth will not natively support separate pointer or referance types. The var type will support both of these roles. In order to seamlessly integrate dynamic types, references, and whatnot, there will be three different assignment operators.
 
 First is copy assignment, which acts like c/c++ assignment:
+
     int a
     var b
     var c
-
     a = 5
     b = 6
     c = b ## c will point to its own memory location. The data is copied.
