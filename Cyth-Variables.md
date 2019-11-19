@@ -40,29 +40,51 @@ var types can be annotated to contain only one type. like:
     
     var<int> b   
 
-variable b can only contain integers. This annotation is to allow for speed-ups when the type is guaranteed. This simple kind of annotation, however, will probably be rarely used as static variables may work just as well in this case. The notation for annotations will be the same for C++ templates, as Cyth will need to seamlessly support C++ templates. Note that in the case above, the variable 'b' is initiated as 'none', NOT 0.
+variable b can only contain integers. This annotation is to allow for speed-ups when the type is guaranteed. This simple kind of annotation, however, will probably be rarely used as static variables may work just as well in this case. Note that in the case above, the variable 'b' is initiated as 'none', NOT 0. I am still deciding on the notation that should be used for annotation. If it should be < and >, or maybe { and }... 
 
-var types will be implemented as shared pointers. Cyth will not natively support separate pointer or referance types. The var type will support both of these roles. There will be a operator, unknown symbol, that will return references to statically typed variables.
+var types will be implemented as shared pointers. Cyth will not natively support separate pointer or referance types. The var type will support both of these roles. In order to seamlessly integrate dynamic types, references, and whatnot, there will be three different assignment operators.
+
+First is copy assignment, which acts like c/c++ assignment:
+int a
+var b
+var c
+
+a = 5
+b = 6
+c = b ## c will point to its own memory location. The data is copied.
+
+Note that this is generally a shallow copy. Like in python, there will need to be a deep_copy operator.
+
+The next is reference assignment, where the LHS will contain a reference to the RHS. If the reference is accessed after the memory is destructed, an error will be thrown.
+
+a <- 6 ## this will error, a is a static type and thus cannot hold a referance
+b <- 4*8 ## this will be legal. The result of the RHS expression will be stored in some way
+c <- b
+c++ ## b is now 4*8 + 1
+c = 2 ## b is still 4*8+1, copy assignment only copies into the immediate LHS
+
+Finally, in order to support assignment through references we have reference copy assignment. 
+ 
+c <- b  ## c points to b. If c is accsesed when the data in b goes out of scope there will be an exception
+c <-= 6 ## b is now 6 as well
 
 Cyth will also have a bool type,  with the two literals: true, and false.  (note the fully lowercase). Cyth will fully support comparison operators: ==, <, >, <=, >=, and is. (is is an operator that compares pointers. returns true if the left hand side and right hand side are the same variable). Like in Python and Julia, these operators can be chained together in a mathematically correct manor.
 
-Bool will, of course, have the normal operators  and, and or.  (but not && and || ).
+Bool will, of course, have the normal operators  and, or, and not.  (but not &&, ||, !).
 
 Variables can be cast implicitly, depending on the variable. Most variable casting will follow same rules as in Python and C. 
 
-Still trying to decide on how to handle (if at all) explicit variable casting.  One idea (that I like, if it works), is to create the 'var cast'.  For example, if I want to cast an int to a float, I can do:
+Still trying to decide on how to handle (if at all) explicit variable casting.
 
-    int a=10  #the int I want to cast
-    var tmp=a  #place it in a var
-    float b=tmp  #when removing the variable from var, a cast is made if possible. Error otherwise.
-
-Cyth will have a builtin string type. The string literals will look like Python string literals. Strings will be implemented as linked lists of dynamic arrays of a charector type, where the charector type fully supports UTF 8.  The reason for the linked list of dynamic arrays (VS just a dynamic array), is so it is easy to add strings together).
+Cyth will have a builtin string type, which will have similar behavior as Python strings. They will be implemented in UTF8. This is obviously hard. My present idea is to have two arrays, one is a char array, and a parrallel array that will say where the code points start and stop. 
 
 Cyth will also have builtin arrays, lists, and dictionaries, all of which have literals. lists (implemented as linked lists) and dictionaries (as binary trees) will have the same literals as in Python.
 
-arrays are implemented as dynamic arrays (like C++ vectors), and have literals like python tuples. There will be two kinds of arrays, normal arrays will be always be one dimensional and be optimized for any data type (e.g.: var), and the math library will have dedicated N-dimensional numeric arrays.
+arrays are implemented as dynamic arrays (like C++ vectors), and have literals like python tuples. 
 
-since vectorizing over containers is awesome, Cyth implements vectored operators. Any operator on a container, that is followed by a *, is a vectored operator and ought to act (dependent on operator overload container implementation) over each object in the container. EG:
+Not sure how to do arrays yet. One idea is to have two kinds of arrays, normal arrays will be always be one dimensional and be optimized for any data type (e.g.: var), and the math library will have dedicated N-dimensional numeric arrays. Another idea is to have one array type that does everything, and would act mostly like numpy arrays (currently my favorite). 
+
+Since vectorizing over containers is awesome, Cyth implements vectored operators. Any operator on a container, that is followed by a *, is a vectored operator and ought to act (dependent on operator overload container implementation) over each object in the container. EG:
 
     l := [1,2,3]
     l *= 2  #l=[1,2,3,1,2,3], just like python
@@ -78,8 +100,9 @@ Vectored operators is the reason why power operator is ^ and not **, as it is in
 containers can be annotated:
     list<int> A=[0,1,2]
     dict<string,int> B={"one":1, "two":2}
+    var< array<double> > C = (1.0, 3.4)
 
-Note that this is implemented as annotation, not C++ templeting. The difference is that the values are still being stored using a dynamic variable, but the compiler remembers that the var types are really just holding int, string, or whatever. This way we can do nice casts.
+Note that this is implemented as annotation, not C++ templeting. The difference is that the values are still being stored using a dynamic variable, but the compiler remembers that the var types are really just holding int, string, or whatever. This way we can do nice casts. Some types (e.g. arrays) could have internal optimizations for common types (like numeric types). 
 
     list<int> A=[0,1,2]
     B := A   # B is a copy of A, but does not carry the type annotations
@@ -87,13 +110,13 @@ Note that this is implemented as annotation, not C++ templeting. The difference 
 
 Cyth has an auto keyword, that will detect types when information is available (compiler error otherwise).
 
-    auto a=5  # a is an int
+    auto a = 5  # a is an int
     auto b  #compiler error
 
-    auto c=["a", "b", "c"]  #c is a list<string>
+    auto c = ["a", "b", "c"]  #c is a list<string>
 
-    auto d=(1,2,3,"yo")  # d is an array. (of var is implied)
+    auto d = (1,2,3,"yo")  # d is an array. (of var is implied)
 
-    var<auto> e={"D":2} #e is a var<dict<string,int>>
+    var<auto> e = {"D":2} #e is a var<dict<string,int>>
 
-    auto f=[1,2,3,1.2]  #not sure if f will be a list of ints, floats, or var. (list<int> is probably wrong)
+    auto f = [1, 2, 3, 1.2]  #not sure if f will be a list of ints, floats, or var. (list<int> is probably wrong)
