@@ -68,6 +68,18 @@ but:
 
 will print 1.
 
+Note that there is a conflict in the language here. If the parameter is an annotated var, e.g. var<int>, and a different type can can implicitly cast to the parameter is passed as an argument, e.g. double, then we have a problem. By definition we expect the variable to pass by reference, but we also expect a cast from double to int, but one cannot have both. I am not sure how to resolve this, there are multiple possibilities:
+
+1) A cast is not done. Instead var<int> parameter will act like an implicit concept (see below).
+
+2) The variable is cast, and passed by value.
+
+3) An error is throw. The user must cast the argument themselves.
+       3b) there is a construct that tells the compiler that implicit casts (and passing by value) is allowed.
+
+I like option 3b. However, the best such construct I can imagine is a sigil (perhaps ?), but I strongly dislike sigils. 
+
+
 Also like python, we can have default variables:
 
     def blag( a, b=2)
@@ -107,31 +119,33 @@ First is the 'auto' parameter:
 
 Using 'auto' in a function parameter declaration is useful for functions that work on generic types, but var might be too heavy. What will happen in the background is that Cyth will declare a new variable type (that is  'purely virtual' in C++ terms) called a concept in Cyth. (in this case, the concept is implicit), and in 'increment', the parameter X will be a var that is annotated with the concept. This is useful, because the lookup time of an object member for an annotated var will be almost as fast as the original variable. In the case of increment, the concept will have a single method, which overloads the operator '+=(int)'.  Concepts will be discussed in more detail at a later point (after we introduce OOP).
 
+I am considering whether or not functions can be annotated...(probably yes). Need to descibe such here. 
+
 So far, all our function calls have been simple, and so the functions have not been treated like data. All the function calls so far would be just like in C, with no time consuming lookups.
 
 However, functions can be stored in variable. e.g:
 
-    auto func=add
+    auto func = add
 
 Here, func is a variable that holds the function 'add'. Cyth will not have a named function type, so the 'auto' keyword will need to be used every time. In this case, func is a statically declared variable of a function that takes an int and var, and returns a var. var can also hold functions:
 
-    func2:=subtract
+    func2 := subtract
 
 This is where things get interesting. 'subtract' is a function that took two ints and returned an int, and func2 is a var that now holds subtract. However, we don't know the type of 'func2' at run time. So if we call func2:
 
-    auto out=func2(1,2)
+    auto out = func2(1,2)
 
 out will actually be a var, not an int.  And the parameters, 1 and 2, will be cast to a var (then back to an int later). Essentially, when we store 'subtract' in a var, all type info is lost.
 
 Similarly, when functions are overloaded, cyth will automatically make a single wrapping function so that the overload to use will be determined at run time. 
 
-We can also have lambda expressions, which capture variables. Captured static variables will always be copied.:
+We can also have lambda expressions, which capture variables.:
 
-     auto new_func= lambda(int a, int b): a*b-b
+     auto new_func = lambda(int a, int b): a*b-b
 
-Note that in this case, new_func takes two ints and returns an int. If the lambda was stored in a var, then this type info would have been lost. There will need to be a construct, and some rules, to determine which variables are captured by value or by reference. I suspect all variables should be captured by value, and there should be a way to change that behavior.
+Note that in this case, new_func takes two ints and returns an int. If the lambda was stored in a var, then this type info would have been lost. There will need to be a construct, and some rules, to determine which variables are captured by value or by reference. I suspect all variables should be captured by value, and there should be a way to change that behaviour.
 
-We can also have a curry operator '@':
+We can also have a partial-application operator '@':
 
      def subtract(int a, int b)
         return a-b
@@ -140,4 +154,4 @@ We can also have a curry operator '@':
 
 this prints -3.
 
-Note: at the moment I am not happy with using a sigil here. I am against sigils. But I am hard-pressed to come up with an idea that is still concise. Note: I just learned that this is partial application, not currying, but they are very similar.
+Note: at the moment I am not happy with using a sigil here. I am against sigils. But I am hard-pressed to come up with an idea that is still concise.
