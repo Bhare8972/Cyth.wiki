@@ -21,6 +21,7 @@ Need to define macros.
 
 
 discuss generic containers, and how they will be designed/optimized. 
+
     array will contain generic pointers, but will copy the data
     array< type > will be a C-like sequential container
     array< var > will contain generic pointers, but will NOT copy data, just references
