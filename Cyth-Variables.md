@@ -55,7 +55,7 @@ First is copy assignment, which acts like c/c++ assignment:
 
 Note that this is generally a shallow copy. Like in python, there will need to be a deep_copy operator.
 
-The next is reference assignment, where the LHS will contain a reference to the RHS. If the reference is accessed after the memory is destructed, an error will be thrown.
+The next is reference assignment, where the LHS will contain a reference to the RHS. If the reference is accessed after the memory is destructed, an error will be thrown (another option is that a reference is upgraded and copied to the heap if the variable on the stack is dealocated. This must happen at least sometimes).
 
     a <- 6 ## this will error, a is a static type and thus cannot hold a referance
     b <- 4*8 ## this will be legal. The result of the RHS expression will be stored in some way
@@ -67,6 +67,8 @@ Finally, in order to support assignment through references we have reference cop
  
     c <- b  ## c points to b. If c is accsesed when the data in b goes out of scope there will be an exception
     c <-= 6 ## b is now 6 as well
+
+I am not crazy about having THREE assignment operators. However, this seems to be a natural consequence of mixing static and dynamic types, and wanting the operator to do the same predicable thing whether the LHS is a static or dynamic type.
 
 Cyth will also have a bool type,  with the two literals: true, and false.  (note the fully lowercase). Cyth will fully support comparison operators: ==, <, >, <=, >=, and is. (is is an operator that compares pointers. returns true if the left hand side and right hand side are the same variable). Like in Python and Julia, these operators can be chained together in a mathematically correct manor.
 
