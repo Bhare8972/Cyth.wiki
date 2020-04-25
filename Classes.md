@@ -20,6 +20,8 @@ Classes can, of course, have constructors, which are methods with the name \__in
 
 Here, there is a class two_ints, which has a constructor that takes one int, _A. This class than uses that value to initialize it's data member "A". Its data member "B" has its default constructor called. If a class (such as two_ints in this case) doesn't have a default constructor, one is provided.
 
+For symmetry, construct blocks can be placed any normal expression can. The elements in a construct can take any form of expresion( function_arguments ). This makes the construct blocks very flexible. Perhaps more than they need to be..
+
 Classes also have destructors, called \__del__ (like python), with no arguments.
 
 Cyth also has copy constructors. These are any constructors with only one argument. Note that the single argument for copy constructors will be "upgraded" to a C++ like reference, but this is not reflected in the syntax.
@@ -31,6 +33,12 @@ Simularly cyth has conversion operators called \__convert__ and \__exConvert__, 
 Implicit constructors and convert operators are used over explicit options when both are equally available.
 
 Assignment operators are called \__assign__, and have one argument. Like convert and constructors, this one argument is upgraded to a reference. If a \__assign__ from the same type is not defined, one is defined automatically.
+
+Like Python, Cyth will have a large number of special methods:
+    __cmp__(any_type RHS) ## returns -1 if LHS<RHS, 0 if LHS==RHS, 1 if LHS>RHS
+    __new__() ## returns pointer to a new version of the class. use to implement special allocators
+    __str__( var<list<string>> out) ## append a string representation to out
+     
 
 
 
