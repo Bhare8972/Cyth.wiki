@@ -68,7 +68,12 @@ Finally, in order to support assignment through references we have reference cop
     c <- b  ## c points to b. If c is accsesed when the data in b goes out of scope there will be an exception
     c <-= 6 ## b is now 6 as well
 
-I am not crazy about having THREE assignment operators. However, this seems to be a natural consequence of mixing static and dynamic types, and wanting the operator to do the same predicable thing whether the LHS is a static or dynamic type.
+I am not crazy about having THREE assignment operators. However, this seems to be a natural consequence of mixing static and dynamic types, and wanting the operator to do the same predicable thing whether the LHS is a static or dynamic type. One possibility is to discard '<-=', and just roll it into '<-'. So, if the RHS is referancable (such as a variable), then '<-;' sets the LHS to point to the RHS. If the RHS is not referancable than the LHS points to a new memory location that the RHS is copied into.
+
+
+
+
+
 
 Cyth will also have a bool type,  with the two literals: true, and false.  (note the fully lowercase). Cyth will fully support comparison operators: ==, <, >, <=, >=, and is. (is is an operator that compares pointers. returns true if the left hand side and right hand side are the same variable). Like in Python and Julia, these operators can be chained together in a mathematically correct manor.
 
