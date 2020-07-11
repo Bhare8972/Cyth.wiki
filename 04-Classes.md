@@ -28,12 +28,12 @@ Cyth also has copy constructors. These are any constructors with only one argume
 
 Copy constructors can be used to convert parameters to pass to functions, and to convert return values from functions. If a copy constructor should not be used for this purpose, it should be called \__exInit__ (explict init). An implicit self-copy operator is automatically provided if it is not defined.
 
-Simularly cyth has conversion operators called \__convert__ and \__exConvert__, which act similarly to the copy construtors. The difference is that the argument (again, automatically "upgraded" to a reference), is non-initialized, and the job of \__convert__ and \__exConvert__ is to initialize the argument (construct blocks are useful in this regard).
+Simularly cyth has conversion operators called \__convert__ and \__exConvert__, which act similarly to the copy construtors. The difference is that the argument (again, automatically "upgraded" to a reference), is non-initialized, and the job of \__convert__ and \__exConvert__ is to initialize the argument (construct blocks are useful in this regard). Similar to \__init__, \__convert__ and \__exConvert__ will automatically initialize any variable not initialized in a construct block.
 
 Implicit constructors and convert operators are used over explicit options when both are equally available.
 
 Assignment operators are called \__assign__, and have one argument. Like convert and constructors, this one argument is upgraded to a reference. If a \__assign__ from the same type is not defined, one is defined automatically. <br/>
-     NOTE: currently only using __init__ for assignment, and I am debating to keep it this way.
+     NOTE: currently only using \__init__ for assignment, and I am debating to keep it this way.
 
 Like Python, Cyth will have a large number of special methods: <br/>
     \__cmp__(any_type RHS) ## returns -1 if LHS<RHS, 0 if LHS==RHS, 1 if LHS>RHS <br/>
