@@ -49,7 +49,7 @@ The diamond problem is not allowed. That is, each class can only inherit from a 
 
 Class members are allowed to 'override' other class members. IE, if class A, above, defines a member with the same name as a member in classes B, or C, than A.member will refer to the instance in A. Similarly, if class C defines (or inherits!) a member (say, mem2), then A.mem2 will refer to the instance in C, even if B also has a similarly named member. In order to allow access to all members, all inherited classes will also act like members. I.E. the instance of mem2 in B can be accessed like:  A.B.mem2. This also allows for non-default construction of base-classes by simply using the appropriate code in a construct block. However, it means that the class A cannot have any members named B or C. 
 
-All methods are virtual by default. Eventually there will be a descriptor "@nonOverride" which makes a method non-virtual and final. You cannot override a non-virtual method in Cyth. 
+All methods are virtual by default. Eventually there will be a descriptor "@nonOverride" which makes a method non-virtual and final. You cannot override a non-virtual method in Cyth. If, like above, class A inherits from B and C, and both B and C have a virtual method of same method, then the vtable of B will be set to the method of C (as that is the one that takes precedence). Note that if the method is non-virtual in B then cyth will raise an error. It is not clear is A.B.method should call the original method in B or the overriding method defined in C. At the moment the second happens. I.E. if a virtual method in a class is overridden than the original can never be called. 
 
 Slicing is not allowed in Cyth. I.E. the following code will error unless appropriate casting was provided:
 
