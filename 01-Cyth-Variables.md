@@ -12,10 +12,16 @@ All variables will have a default initial value. For numerics this is 0. EG:
 
     long c  #c is guaranteed to be zero
 
+Note that:
+    int A( 6 )
+Is also allowed, but is different from
+    int A=6
+The latter will first try constructors of the type of A (here int), and if none work, then well see if the RHS side can convert to the LHS type. The former only calls constructors of the LHS type.
+
 Cyth will support standard update operators, all of which are statements, not expressions:
-    v+=1
-    v*=9
-    a/=3
+    v += 1
+    v *= 9
+    a /= 3
 
 ect, for +,-,*,/,%, ^
 
