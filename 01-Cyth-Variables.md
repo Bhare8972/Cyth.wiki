@@ -133,3 +133,11 @@ Cyth has an auto keyword, that will detect types when information is available (
     var<auto> e = {"D":2} #e is a var<dict<string,int>>
 
     auto f = [1, 2, 3, 1.2]  #not sure if f will be a list of ints, floats, or var. (list<int> is probably wrong)
+
+
+Note that there are two different sytnaxes for initializing a variable:
+    int A(5) 
+    int A = 5
+
+The first style ( int A(5) ) requires that the constructor of A is called. The second ( int A = 5 ) does not have this requirement, and thus is more flexible cast-wise. I.E. if the rhs can cast_to the LHS, but the LHS type cannot construct from the RHS type.
+
