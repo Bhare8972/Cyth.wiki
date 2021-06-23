@@ -3,7 +3,8 @@ special functions for classes
 
 
     __init__( ... )
-Implicit constructor. If only one parameter than is implicit copy constructor
+Implicit constructor. If only one parameter than is implicit copy constructor.
+An implicit constructor with no parameters, and one of same type, is generated automatically.
 
 
 
@@ -13,7 +14,7 @@ Explicit copy constructor
 
 
     __assign__ ( RHS )
-Assign to this var, from RHS
+Assign to this var, from RHS. A default is generated based upon all implicit copy constructors.
 
 
 
@@ -23,7 +24,7 @@ Assign to LHS
 
 
     __del__()
-Destructor
+Destructor. A default is generated.
 
 
 
