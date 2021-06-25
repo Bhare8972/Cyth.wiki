@@ -48,41 +48,28 @@ call operator
 # to implement soon
 
     LHS.__lAdd__(RHS)
-overloads LHS + RHS. Is preferred over _rAdd__(LHS) below
-
     RHS.__rAdd__(LHS)
-overloads LHS + RHS.
+overloads LHS + RHS. __lAdd__ is preferred over _rAdd__(LHS), simular for all binary operators.
 
     LHS.__lSub__(RHS)
-overloads LHS - RHS.
-
     RHS.__rSub__(LHS)
 overloads LHS - RHS.
 
     LHS.__lMul__(RHS)
-overloads LHS * RHS.
-
     RHS.__rMul__(LHS)
 overloads LHS * RHS.
 
     LHS.__lDiv__(RHS)
-overloads LHS / RHS.
-
     RHS.__rDiv__(LHS)
 overloads LHS / RHS.
 
     LHS.__lPow__(RHS)
-overloads LHS ** RHS.
-
     RHS.__rPow__(LHS)
 overloads LHS ** RHS.
 
     LHS.__lMod__(RHS)
-overloads LHS % RHS.
-
     RHS.__rMod__(LHS)
 overloads LHS % RHS.
-
 
     LHS.__neg__()
 overloads -LHS
