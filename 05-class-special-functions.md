@@ -1,7 +1,7 @@
 special functions for classes
 
 
-
+# constructors / destructors
     __init__( ... )
 Implicit constructor. If only one parameter than is implicit copy constructor.
 An implicit constructor with no parameters, and one of same type, is generated automatically.
@@ -13,6 +13,12 @@ Explicit copy constructor
 
 
 
+    __del__()
+Destructor. A default is generated.
+
+
+# assignment
+
     __assign__ ( RHS )
 Assign to this var, from RHS. A default is generated based upon all implicit copy constructors.
 
@@ -23,10 +29,7 @@ Assign to LHS
 
 
 
-    __del__()
-Destructor. A default is generated.
-
-
+# conversion
 
     __convert__( LHS )
 Implicit conversion to (construct) LHS
@@ -38,6 +41,12 @@ Explicit conversion
 
 
 
+    __toC__()
+return C-type to pass to C-functions. If this class is passed to a C-function, the object is not passed naively. Instead, this method is called and the object returned by this method is passed to C. 
+
+
+# some object-oriented stuff
+
     __moved__()
 Inform memory location of this object has moved.
 
@@ -45,8 +54,7 @@ Inform memory location of this object has moved.
     __call__
 call operator
 
-# to implement soon
-
+# math operators
     LHS.__lAdd__(RHS)
     RHS.__rAdd__(LHS)
 overloads LHS + RHS. __lAdd__ is preferred over _rAdd__(LHS), simular for all binary operators.
@@ -71,12 +79,13 @@ overloads LHS ** RHS.
     RHS.__rMod__(LHS)
 overloads LHS % RHS.
 
+
+## to implement soon
+
     LHS.__neg__()
 overloads -LHS
 
-   
 
-
-# planned eventually
+## planned eventually
 
        
