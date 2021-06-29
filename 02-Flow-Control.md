@@ -13,7 +13,7 @@ Blocks will be like Python, distinguished by indenting. Something may be done ab
 
 Unlike Python, blocks in Cyth will not start with a semi-colon ':'. These are unnecessary and repetitive. Cyth will use "else if" like C and C++, and not "elif". In addition, each block is its own namespace. Any variable defined inside a conditional or loop will NOT be accessible outside that block.
 
-Cyth will implement normal boolean operators: and, or, not. As well as comparison operators: <, >, <=, >=, ==, !=, and is. (Where is compares pointers, the others call overloaded methods). Note that the operators and,not SHOULD be short-circuiting, but this is not guaranteed at the moment. 
+Cyth will implement normal boolean operators: and, or, not. As well as comparison operators: <, >, <=, >=, ==, !=, and is. (Where is compares pointers, the others call overloaded methods). The operators and,not are short-circuiting.
 
 There will be three kinds of loops.
 all of these will print:
