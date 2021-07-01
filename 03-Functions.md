@@ -68,6 +68,8 @@ but:
 
 will print 1.
 
+EDIT: This will likely be wrong, and that ALL variables will be passed by reference. This article needs to be updated to reflect this. Note this change makes the below conflict worse.
+
 Note that there is a conflict in the language here. If the parameter is an annotated var, e.g. var<int>, and a different type can can implicitly cast to the parameter is passed as an argument, e.g. double, then we have a problem. By definition we expect the variable to pass by reference, but we also expect a cast from double to int, but one cannot have both. I am not sure how to resolve this, there are multiple possibilities:
 
 1) A cast is not done. Instead var<int> parameter will act like an implicit concept (see below).
