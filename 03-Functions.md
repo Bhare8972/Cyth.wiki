@@ -68,7 +68,7 @@ but:
 
 will print 1.
 
-EDIT: This will likely be wrong, and that ALL variables will be passed by reference. This article needs to be updated to reflect this. Note this change makes the below conflict worse.
+EDIT: This will likely be wrong, and that ALL variables will be passed by reference. This article needs to be updated to reflect this. Note this change makes the below conflict worse. (A FUTURE SELF THINKS THIS IS A BAD IDEA).
 
 Note that there is a conflict in the language here. If the parameter is an annotated var, e.g. var<int>, and a different type can can implicitly cast to the parameter is passed as an argument, e.g. double, then we have a problem. By definition we expect the variable to pass by reference, but we also expect a cast from double to int, but one cannot have both. I am not sure how to resolve this, there are multiple possibilities:
 
@@ -79,7 +79,7 @@ Note that there is a conflict in the language here. If the parameter is an annot
 3) An error is throw. The user must cast the argument themselves.
        3b) there is a construct that tells the compiler that implicit casts (and passing by value) is allowed.
 
-I like option 3b. However, the best such construct I can imagine is a sigil (perhaps ?), but I strongly dislike sigils. 
+I like option 3b. However, the best such construct I can imagine is a sigil (perhaps ?), but I strongly dislike sigils. A note from a future self: option 3b  maybe is a problem if the function is wrapped to accept vars (need a name for this, type-erased?). In such a case the function will not know if such a construct is used or not. 
 
 
 Also like python, we can have default variables:
